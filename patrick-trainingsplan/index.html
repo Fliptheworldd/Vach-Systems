@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#141b17">
+<title>Patricks Trainingsplan · vachsystems</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="training.css">
+</head>
+<body>
+<header class="mast"><div class="frame mast-in">
+<a class="brand" href="/" aria-label="vachsystems Startseite">vachsystems<i>.</i></a>
+<div class="account"><span class="avatar" aria-hidden="true">P</span><strong>Patrick</strong></div>
+</div></header>
+<main class="frame">
+<section class="hero" aria-labelledby="page-title">
+<div class="hero-copy"><div class="phase"><i aria-hidden="true"></i>Kraftausdauer</div>
+<h1 id="page-title">Patricks<br>Trainingsplan<span>.</span></h1>
+<p>2 Wochen <b>·</b> 3 Krafttage + 1 Mobility-Tag pro Woche</p></div>
+<div class="hero-art" aria-hidden="true"><div class="iron-stage"><div class="iron-rig"><i class="iron-shaft"></i><i class="iron-disc iron-back"></i><i class="iron-disc iron-middle"></i><div class="iron-disc iron-front"><i class="iron-accent"></i><i class="iron-well"></i><span class="iron-stamp">20 <small>KG</small></span><i class="iron-hub"></i></div><i class="iron-sleeve"></i></div></div></div>
+</section>
+<nav class="toolbar" aria-label="Trainingsplan">
+<div class="view-tabs">
+<button id="tab-training" type="button" class="view-tab" aria-current="page"><span data-icon="weights"></span>Training</button>
+<button id="tab-progress" type="button" class="view-tab"><span data-icon="chart"></span>Fortschritt</button>
+</div>
+<button type="button" id="backup-button" class="backup-button" aria-label="Datensicherung öffnen"><span data-icon="archive"></span><span class="backup-name">Sicherung</span></button>
+</nav>
+<div class="main-grid">
+<div class="content-column">
+<div id="workout"></div>
+<section id="progress" class="surface" hidden aria-labelledby="progress-title">
+<header class="progress-head"><p class="eyebrow">Auswertung</p><h2 id="progress-title">Dein Fortschritt</h2></header>
+<div id="progress-content"></div>
+</section></div>
+<aside aria-label="Planübersicht" class="sidebar">
+<section class="surface overview"><p class="eyebrow"><i></i> Übersicht</p><h2>Dein Plan</h2>
+<div class="total"><b id="completed-count">0</b><span>/ 8 Einheiten</span></div>
+<div class="total-track" role="progressbar" aria-label="Abgeschlossene Einheiten" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i id="total-track-fill"></i></div>
+<div id="week-summary"></div></section>
+<section class="rhythm"><div class="rhythm-title"><span data-icon="calendar"></span><h2>Wochenrhythmus</h2></div>
+<div class="weekstrip" aria-hidden="true"><b>M</b><i>D</i><b>M</b><i>D</i><b>F</b><i>S</i><em>S</em></div>
+<div class="legend"><span><i></i> Kraft</span><span><i></i> Mobility</span><span><i></i> Pause</span></div>
+<p>Mo, Mi und Fr Krafttraining. Sonntag Mobility. Das Datum deiner Einheiten kannst du anpassen.</p></section>
+</aside></div>
+</main>
+<footer class="frame foot"><b>vachsystems<i>.</i></b><span>Persönlicher Trainingsplan</span></footer>
+<dialog id="backup-dialog" aria-labelledby="backup-title"><div class="dialog-top"><h2 id="backup-title">Datensicherung</h2><button class="close-x" id="close-backup" aria-label="Schließen" type="button">×</button></div>
+<p>Deine Einträge liegen in diesem Browser. Mit einer Sicherungsdatei kannst du sie auf ein anderes Gerät übertragen oder nach dem Löschen der Browserdaten wiederherstellen.</p>
+<button id="export-data" class="action-primary" type="button">Sicherung herunterladen</button>
+<button id="import-data" class="action-secondary" type="button">Sicherung einlesen</button>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<div id="import-confirm" hidden><p>Beim Wiederherstellen werden die Trainingseinträge dieses Browsers durch den Inhalt der Datei ersetzt.</p>
+<button id="apply-import" class="action-primary" type="button">Einträge ersetzen</button>
+<button id="cancel-import" class="action-secondary" type="button">Abbrechen</button></div>
+<p id="backup-status" role="status" aria-live="polite"></p>
+</dialog>
+<script src="journal.js"></script>
+<script src="views.js"></script>
+<script src="app.js"></script>
+</body></html>

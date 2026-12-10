@@ -1,0 +1,110 @@
+#workout {
+  --wt-soft: #f3f5ef;
+  --wt-success: #e6f4ce;
+  color: var(--ink, #171b18);
+  font-size: 1rem;
+}
+#workout *, #workout *::before, #workout *::after { box-sizing: border-box; }
+#workout [hidden] { display: none !important; }
+#workout button, #workout input, #workout textarea { font: inherit; }
+#workout button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#workout button:disabled, #workout input:disabled, #workout textarea:disabled { cursor: default; }
+#workout :focus-visible { outline: 3px solid #377f4f; outline-offset: 3px; }
+#workout svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wt-selector { padding: clamp(14px, 2.5vw, 25px); background: var(--paper, white); border: 1px solid var(--line, #dce0d9); border-radius: 17px; }
+.wt-selecthead { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.wt-weeks { display: inline-flex; gap: 4px; padding: 3px; border-radius: 11px; background: var(--wt-soft); }
+#workout .wt-week { border: 0; background: transparent; color: var(--muted, #5b645e); border-radius: 8px; padding: 9px 16px; min-height: 42px; font-size: .9rem; font-weight: 650; }
+#workout .wt-week[aria-pressed="true"] { background: var(--ink, #171b18); color: white; }
+.wt-date { display: flex; gap: 10px; align-items: center; color: var(--muted, #5b645e); font-size: .875rem; font-weight: 550; }
+#workout .wt-date input { background: white; color: var(--ink, #171b18); color-scheme: light; border: 1px solid var(--line, #dce0d9); border-radius: 8px; height: 42px; min-width: 0; padding: 4px 8px; font-size: 1rem; }
+.wt-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+#workout .wt-day { display: grid; position: relative; align-content: center; text-align: left; gap: 3px; min-width: 0; padding: 10px 12px; min-height: 58px; border: 1px solid var(--line, #dce0d9); background: white; color: var(--ink, #171b18); border-radius: 9px; }
+#workout .wt-day[aria-pressed="true"] { border-color: #9eb947; background: #edf6d4; }
+.wt-dayname { font-size: .8125rem; color: var(--muted, #5b645e); }
+.wt-day strong { font-size: 1rem; line-height: 1.2; font-weight: 660; }
+.wt-daycheck { position: absolute; right: 7px; top: 7px; color: var(--green, #285b38); }
+#workout .wt-daycheck svg { width: 14px; height: 14px; }
+.wt-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 28px 0 15px; }
+#workout .wt-heading h2 { font-size: clamp(1.38rem, 3vw, 1.78rem); line-height: 1.15; font-weight: 700; letter-spacing: -.045em; margin: 0; }
+#workout .wt-heading p { font-size: .94rem; color: var(--muted, #5b645e); margin: 6px 0 0; }
+.wt-progress { display: grid; gap: 6px; justify-items: end; min-width: 88px; }
+.wt-count { font-size: .83rem; font-weight: 620; font-variant-numeric: tabular-nums; color: var(--muted, #5b645e); }
+#workout progress { appearance: none; -webkit-appearance: none; display: block; height: 5px; width: 96px; border: 0; border-radius: 10px; overflow: hidden; background: #dce2d6; color: var(--green, #285b38); }
+#workout progress::-webkit-progress-bar { background: #dce2d6; }
+#workout progress::-webkit-progress-value { border-radius: 6px; background: var(--green, #285b38); }
+#workout progress::-moz-progress-bar { border-radius: 6px; background: var(--green, #285b38); }
+.wt-sheet, .wt-mobility { border: 1px solid var(--line, #dce0d9); border-radius: 17px; background: var(--paper, white); }
+.wt-ex { border-bottom: 1px solid var(--line, #dce0d9); }
+.wt-ex:last-child { border-bottom: 0; }
+#workout .wt-ex h3 { margin: 0; padding: 0; }
+#workout .wt-ex-head { display: flex; align-items: center; gap: 12px; padding: 15px clamp(14px, 2.5vw, 25px); width: 100%; min-height: 67px; text-align: left; background: transparent; color: var(--ink, #171b18); border: 0; border-radius: 12px; }
+#workout .wt-ex-head:focus-visible { outline-offset: -4px; }
+.wt-ex-name { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.wt-ex-name small { color: var(--muted, #5b645e); font-size: .8125rem; line-height: 1.05; font-weight: 450; letter-spacing: normal; }
+.wt-ex-name strong { font-size: 1.08rem; line-height: 1.18; letter-spacing: -.015em; font-weight: 665; }
+.wt-ex-goal { color: var(--muted, #5b645e); white-space: nowrap; font-size: .875rem; font-weight: 520; font-variant-numeric: tabular-nums; }
+.wt-ex-progress { background: var(--wt-success); color: var(--green, #285b38); border-radius: 5px; padding: 3px 6px; font-size: .8125rem; font-weight: 650; }
+.wt-chevron { padding: 3px; color: var(--muted, #5b645e); }
+.wt-ex-head[aria-expanded="true"] .wt-chevron { transform: rotate(180deg); color: var(--green, #285b38); }
+.wt-detail { background: #f7f8f4; margin: 0 clamp(10px, 1.8vw, 20px) 14px; border-radius: 11px; padding: 12px clamp(10px, 1.8vw, 18px); }
+.wt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 16px; color: var(--muted, #5b645e); font-size: .835rem; margin-bottom: 13px; }
+.wt-meta abbr { text-decoration: none; }
+.wt-labels, .wt-set { display: grid; align-items: center; grid-template-columns: minmax(32px, .7fr) minmax(68px, 1.5fr) minmax(64px, 1.5fr) minmax(49px, .7fr); gap: 12px; text-align: center; }
+.wt-labels { font-size: .79rem; line-height: 1.1; color: var(--muted, #5b645e); font-weight: 600; margin-bottom: 3px; }
+.wt-set { padding: 4px 0; }
+.wt-set-number { color: var(--muted, #5b645e); font-size: .95rem; font-variant-numeric: tabular-nums; }
+#workout .wt-set input, #workout .wt-mobility input, #workout textarea { width: 100%; min-width: 0; height: 43px; padding: 6px 9px; border: 1px solid #cdd4ca; border-radius: 7px; background: white; color: var(--ink, #171b18); font-size: 1rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#workout .wt-set input { text-align: center; }
+#workout .wt-set input::placeholder { color: #7d877f; }
+#workout input[aria-invalid="true"], #workout textarea[aria-invalid="true"] { border-color: #a4301b; }
+#workout input:disabled, #workout textarea:disabled { opacity: 1; background: #f4f5f1; }
+#workout .wt-check { display: grid; place-items: center; justify-self: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #8a9487; }
+#workout .wt-check svg { width: 26px; height: 26px; padding: 4px; border: 1px solid #b8c2b5; border-radius: 7px; background: white; stroke-width: 1.7; }
+#workout .wt-check[aria-pressed="true"] svg { background: var(--green, #285b38); border-color: var(--green, #285b38); stroke: white; stroke-width: 2.3; }
+.wt-mobility { padding: clamp(15px, 2.5vw, 24px); display: grid; gap: 20px; }
+.wt-mobility label { display: grid; gap: 7px; font-size: .9rem; font-weight: 600; }
+#workout .wt-mobility input { max-width: 180px; }
+#workout textarea { height: auto; min-height: 88px; resize: vertical; font-weight: 400; }
+.wt-complete { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0; padding: 6px 11px; border-radius: 8px; background: var(--wt-success); color: var(--green, #285b38); font-size: .9rem; font-weight: 650; }
+.wt-bottom { margin-top: 15px; }
+.wt-finish { display: flex; justify-content: end; }
+#workout .wt-primary, #workout .wt-secondary { padding: 11px 20px; border-radius: 9px; border: 1px solid transparent; min-height: 44px; font-weight: 650; font-size: .95rem; }
+#workout .wt-primary { background: var(--ink, #171b18); color: white; }
+#workout .wt-secondary { background: white; color: var(--ink, #171b18); border-color: var(--line, #dce0d9); }
+.wt-confirm { padding: 15px; border: 1px solid var(--line, #dce0d9); border-radius: 12px; background: white; }
+.wt-confirm p { margin: 0 0 12px; line-height: 1.4; }
+.wt-status:not(:empty) { position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 20; max-width: min(94vw, 470px); width: max-content; padding: 9px 16px; border-radius: 9px; box-shadow: 0 5px 24px #0e201f26; background: #1d3927; color: white; pointer-events: none; text-align: center; font-size: .9rem; }
+.wt-status.wt-error:not(:empty) { background: #7d3226; }
+@media (hover: hover) {
+  #workout .wt-day:hover, #workout .wt-secondary:hover { border-color: #83917e; }
+  #workout .wt-ex-head:hover { background: #f8f9f5; }
+  #workout .wt-primary:hover { background: #324635; }
+}
+@media (max-width: 600px) {
+  .wt-selecthead { gap: 8px; align-items: end; }
+  .wt-date { display: grid; gap: 3px; font-size: .77rem; }
+  #workout .wt-week { padding: 8px 11px; }
+  .wt-days { gap: 5px; margin-top: 12px; }
+  #workout .wt-day { padding: 8px 6px; }
+  .wt-day strong { font-size: .89rem; }
+  .wt-dayname { font-size: .76rem; }
+  .wt-daycheck { right: 2px; top: 2px; }
+  #workout .wt-daycheck svg { width: 11px; height: 11px; }
+  .wt-heading { margin-top: 24px; }
+  #workout .wt-ex-head { gap: 6px; min-height: 66px; padding: 13px; }
+  .wt-ex-name strong { font-size: 1rem; }
+  .wt-ex-goal { font-size: .8rem; }
+  .wt-ex-progress { font-size: .75rem; padding: 2px 3px; }
+  .wt-chevron { padding: 0; }
+  #workout .wt-chevron svg { width: 18px; height: 18px; }
+  .wt-labels, .wt-set { gap: 6px; grid-template-columns: minmax(26px, .5fr) minmax(56px, 1.3fr) minmax(56px, 1.3fr) minmax(44px, .55fr); }
+  .wt-labels { font-size: .76rem; }
+  #workout .wt-finish button { width: 100%; }
+}
+@media (max-width: 360px) {
+  .wt-selecthead { align-items: start; flex-direction: column; }
+  .wt-date { display: flex; align-items: center; gap: 7px; }
+  .wt-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wt-ex-goal { white-space: normal; max-width: 77px; }
+}
