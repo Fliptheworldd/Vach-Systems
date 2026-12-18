@@ -25,7 +25,12 @@
 <p id="accessMessage" role="status"></p><button id="accessRetry" class="soft" type="button" hidden>Erneut versuchen</button>
 </div></section>
 <main class="frame" id="app" hidden>
-<header class="intro"><div><p class="kicker" id="phase"></p><h1>Trainingsjournal</h1><p class="sub" id="subtitle"></p></div><button class="history-btn" id="history" aria-label="Trainingsverlauf öffnen"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>Verlauf</span></button></header>
+<header class="intro"><div><p class="kicker" id="phase"></p><h1>Trainingsjournal</h1><p class="sub" id="subtitle"></p></div></header>
+<nav class="journal-links" aria-label="Trainingsbereiche">
+  <button type="button" class="soft" id="history">Mein Verlauf</button>
+  <button type="button" class="soft" id="team">Teamvergleich</button>
+  <button type="button" class="soft" id="shared">Mit mir geteilt</button>
+</nav>
 <div class="schedule"><label>Woche<select id="week"></select></label><label>Trainingstag<select id="day"></select></label></div>
 <p id="notice" role="status" hidden></p><div class="sync-action"><button type="button" id="retry" class="soft" hidden>Speichern wiederholen</button><button type="button" id="resolve" class="soft" hidden>Serverstand prüfen</button></div>
 <div class="workspace">
@@ -33,6 +38,7 @@
 <section class="panel" aria-labelledby="exercise"><div class="mobile-switch"><button class="selectbtn" id="switch"><span id="mobileProgress"></span><span>Übungen <span aria-hidden="true">⌄</span></span></button><div class="track" id="mobileTrack" aria-hidden="true"></div></div><div id="archiveNotice" class="archive" hidden></div><div class="section-line"><span class="label" id="exerciseCount"></span><span id="saveState" class="status" role="status"></span></div><h2 id="exercise"></h2><p id="note" class="prescription"></p><div class="spec" id="spec"></div><p id="exerciseHint" hidden></p>
 <div class="training-table" id="trainingTable" role="group" aria-label="Sätze protokollieren"><div class="table-head" aria-hidden="true"><span>Satz</span><span id="weightLabel">kg</span><span id="metricLabel">Wdh.</span><span>Zuletzt</span><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 7 4 4 8-8"/></svg></div><div id="rows"></div></div><p class="err" role="alert" id="error"></p>
 <div class="actions"><button id="next" class="main-btn"></button><button id="finish" class="soft">Einheit abschließen</button></div>
+<div class="skip-control"><button type="button" id="skip" hidden>Trainingstag überspringen</button></div>
 </section></div><footer class="foot"><p id="footerText">VACHSYSTEMS · Trainingsjournal</p></footer></main>
 <dialog id="dialog" aria-labelledby="modalHeading"><div class="dialog-head"><h2 id="modalHeading"></h2><button class="close" id="close" aria-label="Schließen">×</button></div><div id="modalContent"></div></dialog>
 

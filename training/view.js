@@ -146,23 +146,3 @@ export function showExercise({exercise,rows,prior,locked,onChange,hasWeight}) {
     pressed();return line;
   }));
 }
-export function showHistory(members,sessions,userId) {
-  const content=modal("Trainingsverlauf");
-  const picker=node("select",undefined,"history-picker"); picker.setAttribute("aria-label","Verlauf ansehen von");
-  options(picker,members.map(m=>[m.user_id,m.display_name]),userId);
-  picker.onchange=()=>showHistory(members,sessions,picker.value);content.append(picker);
-  const entries=sessions.filter(s=>s.user_id===userId && s.status==="completed").sort((a,b)=>b.completed_at.localeCompare(a.completed_at));
-  if(!entries.length){content.append(node("p","Bisher keine abgeschlossene Einheit.","empty"));return;}
-  const date=new Intl.DateTimeFormat("de-DE",{dateStyle:"medium",timeStyle:"short"});
-  for(const entry of entries){
-    const p=entry.payload, detail=node("details",undefined,"history-entry");
-    const when=Date.parse(entry.completed_at);
-    detail.append(node("summary",(Number.isFinite(when) ? date.format(when)+" · " : "")+(p.title || "Training")));
-    const records=Array.isArray(p.sets) ? p.sets.filter(r=>r.done) : [];
-    for(const id of new Set(records.map(r=>r.exerciseId))){
-      const matching=records.filter(r=>r.exerciseId===id);
-      const line=node("p");line.append(node("strong",matching[0].name || id),node("br"),document.createTextNode(matching.map(r=>"S"+r.number+" · "+result(r)).join(" / ")));detail.append(line);
-    }
-    content.append(detail);
-  }
-}

@@ -1,15 +1,18 @@
 import {SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY} from "./config.js";
 import {createApi} from "./api.js";
 import {createSessionWriter} from "./sync.js";
-import {byId as $, node, action, modal, closeModal, options, issue, result, showNavigation, showExercise, showHistory} from "./view.js";
+import {byId as $, node, action, modal, closeModal, options, issue, result, showNavigation, showExercise} from "./view.js";
+import {showTeam, showShared, showOwnHistory} from "./community.js";
 
 const memberQuery = "training_members?select=user_id,profile_key,display_name";
-const planQuery = "training_plans?select=plan_key,payload&plan_key=eq.bt12";
 const fields = "user_id,session_key,status,payload,version,updated_at,completed_at";
 const order = "order=updated_at.desc";
 let api, identity, members=[], member, weeks=[], sessions=[];
 let weekIndex=0, dayIndex=0, exerciseIndex=0, rows=[], writer, remote, conflict=false;
 let finishing=false, dirty=false, navigating=false, authGeneration=0, recoveryVersion=0;
+let skipped=new Set();
+let sheetSequence=0;
+let sharedRefresh;
 let passwordLink;
 // Hash fragments never form part of the HTTP request to the static host.
 // Consume the value once, before starting Auth, and scrub legacy callback data too.
@@ -50,7 +53,7 @@ function cachePending() {
   catch {notice("Die offene Änderung ist bisher nur im Arbeitsspeicher. Lass diesen Tab bis zur Speicherbestätigung geöffnet.");}
 }
 function notice(text) {$("notice").textContent=text || ""; $("notice").hidden=!text;}
-function allowEdit(){return !conflict && !finishing && !navigating && remote?.status!=="completed";}
+function allowEdit(){return !conflict && !finishing && !navigating && !skipped.has(selectedKey()) && remote?.status!=="completed";}
 function paintStatus(kind,message){
   $("saveState").textContent=message;
   $("saveState").classList.toggle("error",kind==="error" || kind==="conflict");
@@ -95,6 +98,7 @@ function enterDay(){
     paintStatus("conflict","Abgleich erforderlich");
     if(recover)notice("Dieser Tab und der Server haben unterschiedliche Einträge. Prüfe beide Stände.");
   }else if(remote?.status==="completed"){paintStatus("saved","Abgeschlossen");}
+  else if(skipped.has(key)){paintStatus("saved","Bewusst übersprungen");}
   else{
     writer=createSessionWriter({
       sessionKey:key,version:remote?.version || 0, send:args=>api.saveSession(args),
@@ -154,18 +158,23 @@ function render(){
   options($("day"),w.days.map((item,i)=>[String(i),item.label+(item.title && item.title!==item.label ? " · "+item.title : "")]),String(dayIndex));
   $("phase").textContent="12-Wochen-Programm · "+w.title;
   $("subtitle").textContent=d.title+" · "+d.label;
-  $("archiveNotice").hidden=remote?.status!=="completed";
-  $("archiveNotice").textContent="Einheit abgeschlossen · "+rows.filter(r=>r.done).length+" von "+rows.length+" Sätzen erfasst";
+  const isSkipped=skipped.has(selectedKey());
+  $("archiveNotice").hidden=remote?.status!=="completed" && !isSkipped;
+  $("archiveNotice").textContent=isSkipped ? "Diesen Trainingstag hast du bewusst übersprungen." :
+    "Einheit abgeschlossen · "+rows.filter(r=>r.done).length+" von "+rows.length+" Sätzen erfasst";
   $("exerciseHint").textContent=[w.note,d.note].filter(Boolean).join(" ");
   $("exerciseHint").hidden=!$("exerciseHint").textContent;
   $("trainingTable").hidden=!ex;
-  $("finish").hidden=!ex || remote?.status==="completed";
+  $("finish").hidden=!ex || isSkipped || remote?.status==="completed";
   $("finish").disabled=!allowEdit();
   $("next").hidden=exercises().length<2;
   $("switch").disabled=!ex;
   $("week").disabled=navigating;
   $("day").disabled=navigating;
   $("finish").textContent=d.complete===false ? "Erfasste Übungen abschließen" : "Einheit abschließen";
+  $("skip").hidden=!ex || d.kind==="rest" || remote?.status==="completed";
+  $("skip").disabled=conflict || navigating || finishing;
+  $("skip").textContent=isSkipped ? "Überspringen zurücknehmen" : "Trainingstag überspringen";
   $("exerciseCount").textContent=ex ? "Übung "+String(exerciseIndex+1).padStart(2,"0")+" / "+String(exercises().length).padStart(2,"0") : d.label;
   navigation();
   if(!ex){
@@ -196,7 +205,7 @@ function confirmComplete(){
     if(message){chooseExercise(exercises().findIndex(ex=>ex.id===row.exerciseId));$("error").textContent="Satz "+row.number+" · "+message;return;}
   }
   const panel=modal("Einheit abschließen?");
-  panel.append(node("p",entered.length+" von "+rows.length+" Sätzen werden im Gruppenverlauf sichtbar."));
+  panel.append(node("p",entered.length+" von "+rows.length+" Sätzen werden in deinem privaten Verlauf gespeichert. Im Teamvergleich zählt dieser Trainingstag einmal."));
   if(entered.length<rows.length) panel.append(node("p","Leere Sätze bleiben ausgelassen."));
   const buttons=node("div",undefined,"actions");buttons.append(action("Weitertrainieren","soft",closeModal),action("Abschließen","confirm",async()=>{
     closeModal(); finishing=true; dirty=true;
@@ -205,34 +214,118 @@ function confirmComplete(){
     try {await writer.flush();}catch{} // The writer displays its error and preserves the snapshot.
   }));panel.append(buttons);
 }
-async function loadGroupSessions(){
+function loadOwnSessions(){
   const uid=identity.id;
-  // The RLS policy determines the permitted members. Only completed sessions
-  // from other people are needed for the group history.
-  return api.get("training_sessions?select="+fields+"&or=(user_id.eq."+encodeURIComponent(uid)+",status.eq.completed)&"+order);
+  return api.get("training_sessions?select="+fields+"&user_id=eq."+encodeURIComponent(uid)+"&"+order)
+    .then(records=>records.filter(r=>r.user_id===uid));
+}
+function openSheet(title) {
+  clearTimeout(sharedRefresh);
+  const generation=authGeneration, request=++sheetSequence;
+  const body=modal(title);
+  body.append(node("p","Wird geladen …","empty"));
+  const active=()=>generation===authGeneration && request===sheetSequence && $("dialog").open && $("modalHeading").textContent===title;
+  return {active,failed:()=>{if(active())body.replaceChildren(node("p","Die Daten konnten gerade nicht geladen werden. Öffne die Ansicht erneut.","err"));}};
 }
 async function openHistory(){
-  const uid=identity.id, generation=authGeneration;
-  showHistory(members,sessions,uid);
+  const uid=identity.id, sheet=openSheet("Mein Verlauf");
   try{
-    const fresh=await loadGroupSessions();
-    if(generation!==authGeneration)return;
-    // Keep an acknowledgement that arrived after this fetch started.
-    for(const row of fresh){const old=sessions.find(s=>s.user_id===row.user_id && s.session_key===row.session_key);if(!old || row.version>=old.version) remember(row);}
-    if($("dialog").open && $("modalHeading").textContent==="Trainingsverlauf")
-      showHistory(members,sessions,$("modalContent").querySelector("select")?.value || uid);
-  }catch{if(generation===authGeneration && $("dialog").open)$("modalContent").append(node("p","Der Verlauf konnte gerade nicht aktualisiert werden.","err"));}
+    const [fresh,grants,skipRows]=await Promise.all([loadOwnSessions(),api.sentGrants(uid),api.skippedDays(uid)]);
+    if(!sheet.active())return;
+    for(const row of fresh){const old=ownRecord(row.session_key);if(!old || row.version>=old.version) remember(row);}
+    const mutate=(key,recipient,enabled)=>{
+      if(!identity || identity.id!==uid || ownRecord(key)?.status!=="completed" || recipient===uid || !members.some(m=>m.user_id===recipient))
+        throw new Error("Die Freigabe passt nicht zu diesem Profil.");
+      return api.shareSession(key,recipient,enabled);
+    };
+    const excluded=new Set(skipRows.map(r=>r.session_key));
+    const history=sessions.filter(s=>s.user_id===uid && !excluded.has(s.session_key));
+    for(const mark of skipRows){
+      for(const w of weeks){
+        const d=w.days.find(day=>sessionKey(w,day)===mark.session_key);
+        if(d){
+          history.push({user_id:uid,session_key:mark.session_key,status:"skipped",updated_at:mark.skipped_at || mark.updated_at,
+            payload:{title:w.title+" · "+d.label+" · "+d.title,sets:[]}});
+          break;
+        }
+      }
+    }
+    showOwnHistory({owner:uid,members,sessions:history,grants:grants.filter(g=>g.owner_id===uid),
+      onShare:(key,recipient)=>mutate(key,recipient,true),onRevoke:(key,recipient)=>mutate(key,recipient,false),
+      onRefresh:()=>{if(identity?.id===uid && $("dialog").open)return openHistory();}});
+  }catch{sheet.failed();}
+}
+async function openTeam(){
+  const sheet=openSheet("Teamvergleich");
+  try{
+    const summary=await api.teamSummary();
+    if(sheet.active())showTeam(members,summary);
+  }catch{sheet.failed();}
+}
+async function openShared(){
+  const expanded=$("modalContent").querySelectorAll?.("details[data-shared-session][open]");
+  const openKeys=new Set(Array.from(expanded || [],item=>item.getAttribute("data-shared-session")));
+  const sheet=openSheet("Mit mir geteilt"), uid=identity.id;
+  try{
+    const shared=await api.receivedSessions(uid);
+    // Keep received payloads out of the training model and browser storage.
+    // The modal owns the only display of these records.
+    if(sheet.active()){
+      showShared(shared.filter(s=>s.user_id!==uid && s.status==="completed"),members);
+      for(const detail of $("modalContent").querySelectorAll?.("details[data-shared-session]") || [])
+        detail.open=openKeys.has(detail.getAttribute("data-shared-session"));
+      sharedRefresh=setTimeout(()=>{if(sheet.active() && !document.hidden)openShared();},30000);
+    }
+  }catch{sheet.failed();}
+}
+function confirmSkip(){
+  const key=selectedKey(), undo=skipped.has(key), d=day(), gen=authGeneration;
+  if(navigating || finishing || conflict || !d.exercises?.length || d.kind==="rest" || remote?.status==="completed")return;
+  const title=undo ? "Überspringen zurücknehmen?" : "Trainingstag überspringen?";
+  const content=modal(title);
+  content.append(node("p",week().title+" · "+d.label+" · "+d.title));
+  content.append(node("p",undo ? "Der Tag wird wieder offen. Die Markierung entfällt im Teamvergleich." :
+    "Dieser Tag zählt im Teamvergleich als bewusst übersprungen. Du kannst diese Markierung später zurücknehmen."));
+  const buttons=node("div",undefined,"actions");
+  const commit=action(undo ? "Zurücknehmen" : "Tag überspringen","confirm",async()=>{
+    if(navigating)return;
+    navigating=true;commit.disabled=true;render();
+    try {
+      if(dirty && writer)await writer.flush();
+      await api.markSkipped(key,!undo,remote?.version || 0);
+      if(gen!==authGeneration)return;
+      if(undo)skipped.delete(key);else skipped.add(key);
+      closeModal();navigating=false;enterDay();
+    }catch(error){
+      if(gen===authGeneration) {
+        notice(error.status===409 ? "Ein anderes Gerät hat diesen Tag geändert. Lade den aktuellen Stand." :
+          "Der Server hat die Änderung nicht bestätigt. Prüfe deine Verbindung und versuche es erneut.");
+        closeModal();
+        if(error.status===409 || error.status===0) {
+          try{
+            const [own,skips]=await Promise.all([loadOwnSessions(),api.skippedDays(identity.id)]);
+            if(gen===authGeneration && !dirty){sessions=own;skipped=new Set(skips.map(s=>s.session_key));navigating=false;enterDay();}
+          }catch{}
+        }
+      }
+    }finally{if(gen===authGeneration){navigating=false;render();}}
+  });
+  buttons.append(action("Abbrechen","soft",closeModal),commit);content.append(buttons);
 }
 async function resolveConflict(){
   if(!conflict || !identity)return;
   const key=selectedKey(), uid=identity.id, gen=authGeneration;
   const content=modal("Serverstand prüfen");content.append(node("p","Lade Serverstand …"));
   try{
-    const found=await api.get("training_sessions?select="+fields+"&user_id=eq."+encodeURIComponent(uid)+"&session_key=eq."+encodeURIComponent(key));
+    const [found,currentSkips]=await Promise.all([
+      api.get("training_sessions?select="+fields+"&user_id=eq."+encodeURIComponent(uid)+"&session_key=eq."+encodeURIComponent(key)),
+      api.skippedDays(uid)
+    ]);
     if(authGeneration!==gen || selectedKey()!==key || !$("dialog").open)return;
     const latest=found[0];content.replaceChildren();
     if(remote?.payload?.format!==1 && !dirty) {content.append(node("p","Der bestehende Eintrag kann mit dieser Version nicht bearbeitet werden."));return;}
     content.append(node("p","Vergleiche deine Änderungen mit dem zuletzt bestätigten Stand."));
+    if(currentSkips.some(mark=>mark.session_key===key))content.append(node("p","Dieser Tag ist auf dem Server als übersprungen markiert.","mini"));
     const other=latest?.payload?.sets || [];
     for(const local of rows){
       const theirs=other.find(r=>r.exerciseId===local.exerciseId && r.number===local.number);
@@ -244,16 +337,16 @@ async function resolveConflict(){
     buttons.append(action("Zurück","soft",closeModal),action("Serverstand übernehmen","confirm",()=>{
       if(latest)remember(latest);
       else sessions=sessions.filter(s=>!(s.user_id===uid && s.session_key===key));
-      removeStash();closeModal();enterDay();
+      skipped=new Set(currentSkips.map(mark=>mark.session_key));removeStash();closeModal();enterDay();
     }));content.append(buttons);
   }catch{if(authGeneration===gen)content.replaceChildren(node("p","Der Serverstand konnte nicht geladen werden. Deine Eingaben bleiben hier erhalten.","err"));}
 }
 function chooseStart(){
   const pending=getStash();
   const owned=sessions.filter(r=>r.user_id===identity.id).sort((a,b)=>b.updated_at.localeCompare(a.updated_at));
-  const wanted=pending?.key || owned.find(r=>r.status==="draft")?.session_key;
+  const wanted=pending?.key || owned.find(r=>r.status==="draft" && !skipped.has(r.session_key))?.session_key;
   const choices=weeks.flatMap((w,wi)=>w.days.map((d,di)=>({key:sessionKey(w,d),wi,di,hasWork:Boolean(d.exercises?.length)})));
-  const selection=choices.find(c=>c.key===wanted) || choices.find(c=>c.hasWork && !ownRecord(c.key)) || choices[0];
+  const selection=choices.find(c=>c.key===wanted) || choices.find(c=>c.hasWork && !skipped.has(c.key) && !ownRecord(c.key)) || choices[0];
   if(!selection) throw new Error("Im zugewiesenen Plan sind noch keine Trainingstage vorhanden.");
   weekIndex=selection.wi;dayIndex=selection.di;
 }
@@ -261,7 +354,7 @@ function clearScreen(){
   stopWriter();closeModal();
   $("app").hidden=true;$("access").hidden=false;$("account").hidden=true;
   $("rows").replaceChildren();$("nav").replaceChildren();$("modalContent").replaceChildren();
-  sessions=[];members=[];weeks=[];member=null;identity=null;dirty=false;finishing=false;conflict=false;
+  sessions=[];members=[];weeks=[];skipped=new Set();sheetSequence++;member=null;identity=null;dirty=false;finishing=false;conflict=false;
 }
 function accessMessage(text,{retry=false,login=true}={}){
   $("app").hidden=true;$("access").hidden=false;$("login").hidden=!login;
@@ -284,14 +377,14 @@ async function openMember(user){
   const gen=++authGeneration;
   identity=user; accessMessage("Dein Trainingsplan wird geladen.",{login:false});
   $("account").hidden=false;$("memberName").textContent="";
-  const [roster,plans,records]=await Promise.all([api.get(memberQuery),api.get(planQuery),loadGroupSessions()]);
+  const [roster,plans,records,skips]=await Promise.all([api.get(memberQuery),api.myPlan(),loadOwnSessions(),api.skippedDays(user.id)]);
   if(gen!==authGeneration)return;
   member=roster.find(m=>m.user_id===user.id);
   if(!member)throw new Error("Diesem Konto ist noch kein Trainingsprofil zugeordnet.");
   const plan=plans[0]?.payload;
   const variant=plan?.variants?.[plan.profiles?.[member.profile_key]];
   if(!variant?.weeks?.length) throw new Error("Für dein Profil ist noch kein Trainingsplan hinterlegt.");
-  weeks=variant.weeks;members=roster;sessions=records;
+  weeks=variant.weeks;members=roster;sessions=records;skipped=new Set(skips.map(s=>s.session_key));
   chooseStart();enterDay();
   $("memberName").textContent=member.display_name;
   $("footerText").textContent="VACHSYSTEMS · "+member.display_name+" · "+variant.label;
@@ -348,6 +441,10 @@ function wire(){
     const form=e.currentTarget, submit=form.querySelector("button");
     if(submit.disabled)return;
     const password=form.elements.newPassword.value;
+    if(Array.from(password).length<8 || new TextEncoder().encode(password).length>72){
+      $("accessMessage").textContent="Wähle mindestens 8 Zeichen und höchstens 72 UTF-8-Bytes. Umlaute und Emojis zählen als mehrere Bytes.";
+      return;
+    }
     if(password!==form.elements.confirmation.value){$("accessMessage").textContent="Die beiden Passwörter stimmen nicht überein.";return;}
     submit.disabled=true;
     try{
@@ -374,6 +471,16 @@ function wire(){
   $("week").onchange=()=>changeDay(Number($("week").value),0);
   $("day").onchange=()=>changeDay(weekIndex,Number($("day").value));
   $("history").onclick=openHistory;$("close").onclick=closeModal;
+  $("team").onclick=openTeam;$("shared").onclick=openShared;$("skip").onclick=confirmSkip;
+  $("dialog").addEventListener("close",()=>{if(!$("dialog").open){clearTimeout(sharedRefresh);sheetSequence++;$("modalContent").replaceChildren();}});
+  const sharedOpen=()=>identity && $("dialog").open && $("modalHeading").textContent==="Mit mir geteilt";
+  window.addEventListener("focus",()=>{if(sharedOpen())openShared();});
+  document.addEventListener("visibilitychange",()=>{
+    if(sharedOpen()){
+      if(document.hidden){sheetSequence++;$("modalContent").replaceChildren();}
+      else openShared();
+    }
+  });
   $("finish").onclick=confirmComplete;
   $("next").onclick=()=>{const {index}=nextAction();if(index!==undefined)chooseExercise(index);else $("switch").click();};
   $("resolve").onclick=resolveConflict;

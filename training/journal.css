@@ -140,4 +140,18 @@ dialog p{margin:0 0 16px}
 .check-icon{display:inline-block;width:14px;height:8px;transform:translateY(-2px) rotate(-45deg);border-left:2px solid currentColor;border-bottom:2px solid currentColor}
 .tick[aria-pressed=false] .check-icon{opacity:.42}
 .prescription{white-space:pre-line}
+.journal-links{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 20px}
+.journal-links button{min-height:44px;background:white}
+.skip-control{margin:14px 0 0}
+.skip-control button{min-height:44px;padding:4px 0;border:0;background:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.team-member{border-top:1px solid var(--line);padding:12px 0}
+.team-member h3{margin:0;font-size:1.04rem}
+.team-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:.55rem 0}
+.team-stats dt{font-size:.84rem;color:var(--muted)}
+.team-stats dd{margin:0;font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+.team-member p{margin:5px 0 0}
+.sharing-controls{display:grid;gap:8px;border-top:1px solid var(--line);padding-block:12px}
+.sharing-choice{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sharing-choice .history-picker{margin:0}
+@media(max-width:450px){.journal-links{gap:4px}.journal-links button{padding-inline:7px;font-size:.86rem}}
 @media(max-width:760px){.schedule{display:grid;grid-template-columns:1fr 1fr;gap:8px}.schedule select{min-width:0;width:100%;padding-inline:6px}.schedule label{min-width:0}.account{gap:7px}.logout{padding:7px 8px}.account span{max-width:100px;overflow:hidden;text-overflow:ellipsis}}

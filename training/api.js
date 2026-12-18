@@ -297,8 +297,34 @@ export function createApi(url, key) {
   }
 
   function saveSession(args) {
-    return authorized("/rest/v1/rpc/save_training_session", { method: "POST", body: args })
+    return rpc("save_training_session", args)
   }
 
-  return { signIn, resume, signOut, get, saveSession, verifyPasswordLink, pendingPasswordSetup, submitSetupPassword }
+  function rpc(name, args) {
+    return authorized("/rest/v1/rpc/" + name, { method: "POST", body: args })
+  }
+
+  function skippedDays(uid) {
+    return get("training_skipped_days?select=user_id,session_key,skipped_at&user_id=eq." + encodeURIComponent(uid))
+  }
+  function markSkipped(key, enabled, version) {
+    return rpc("set_training_day_skipped", {p_session_key:key, p_skipped:enabled, p_expected_version:version})
+  }
+  function sentGrants(uid) {
+    return get("training_session_shares?select=owner_id,session_key,recipient_id&owner_id=eq." + encodeURIComponent(uid))
+  }
+  function shareSession(key, recipient, enabled) {
+    return rpc("set_training_session_share", {p_session_key:key, p_recipient_id:recipient, p_shared:enabled})
+  }
+  function receivedSessions() {
+    return rpc("get_received_training_sessions", {})
+  }
+  function teamSummary() {
+    return rpc("get_training_team_summary", {})
+  }
+  function myPlan() {
+    return rpc("get_my_training_plan", {})
+  }
+  return {signIn, resume, signOut, get, saveSession, verifyPasswordLink, pendingPasswordSetup,
+    submitSetupPassword, skippedDays, markSkipped, sentGrants, shareSession, receivedSessions, teamSummary, myPlan}
 }
