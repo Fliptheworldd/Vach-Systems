@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1d2524">
+  <title>Trainingsjournal · Vachsystems</title>
+  <link rel="stylesheet" href="./journal.css">
+</head>
+<body>
+<header class="bar"><div class="frame"><div class="brand"><svg aria-hidden="true" width="27" height="23" viewBox="0 0 27 23" fill="currentColor"><path d="M0 1h6l6 13 3-6h6l-9 15zM20 1h7l-4 5h-6z"/></svg>VACHSYSTEMS</div><div class="account" id="account" hidden><span id="memberName"></span><button type="button" class="logout" id="logout">Abmelden</button></div></div></header>
+<section class="frame login-wrap" id="access" aria-labelledby="accessTitle">
+<div class="login-column"><p class="kicker">Mitgliederzugang</p><h1 id="accessTitle">Trainingsjournal</h1>
+<form id="login" method="post" hidden><label>E-Mail<input type="email" name="email" autocomplete="username" required></label>
+<label>Passwort<input type="password" name="password" autocomplete="current-password" required></label>
+<button type="submit" class="main-btn">Anmelden</button></form>
+<button id="activateLink" type="button" class="main-btn" hidden>Einladung öffnen</button>
+<form id="choosePassword" method="post" hidden>
+  <label>Neues Passwort<input type="password" name="newPassword" autocomplete="new-password" required></label>
+  <label>Passwort wiederholen<input type="password" name="confirmation" autocomplete="new-password" required></label>
+  <button type="submit" class="main-btn">Passwort speichern</button>
+</form>
+<p id="accessMessage" role="status"></p><button id="accessRetry" class="soft" type="button" hidden>Erneut versuchen</button>
+</div></section>
+<main class="frame" id="app" hidden>
+<header class="intro"><div><p class="kicker" id="phase"></p><h1>Trainingsjournal</h1><p class="sub" id="subtitle"></p></div><button class="history-btn" id="history" aria-label="Trainingsverlauf öffnen"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>Verlauf</span></button></header>
+<div class="schedule"><label>Woche<select id="week"></select></label><label>Trainingstag<select id="day"></select></label></div>
+<p id="notice" role="status" hidden></p><div class="sync-action"><button type="button" id="retry" class="soft" hidden>Speichern wiederholen</button><button type="button" id="resolve" class="soft" hidden>Serverstand prüfen</button></div>
+<div class="workspace">
+<aside class="side" aria-label="Übungsauswahl"><div class="side-title"><span class="label">Dein Ablauf</span><span class="mini" id="progress"></span></div><div class="track" id="track" aria-hidden="true"></div><nav class="exercise-list" id="nav" aria-label="Übungen dieser Einheit"></nav></aside>
+<section class="panel" aria-labelledby="exercise"><div class="mobile-switch"><button class="selectbtn" id="switch"><span id="mobileProgress"></span><span>Übungen <span aria-hidden="true">⌄</span></span></button><div class="track" id="mobileTrack" aria-hidden="true"></div></div><div id="archiveNotice" class="archive" hidden></div><div class="section-line"><span class="label" id="exerciseCount"></span><span id="saveState" class="status" role="status"></span></div><h2 id="exercise"></h2><p id="note" class="prescription"></p><div class="spec" id="spec"></div><p id="exerciseHint" hidden></p>
+<div class="training-table" id="trainingTable" role="group" aria-label="Sätze protokollieren"><div class="table-head" aria-hidden="true"><span>Satz</span><span id="weightLabel">kg</span><span id="metricLabel">Wdh.</span><span>Zuletzt</span><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 7 4 4 8-8"/></svg></div><div id="rows"></div></div><p class="err" role="alert" id="error"></p>
+<div class="actions"><button id="next" class="main-btn"></button><button id="finish" class="soft">Einheit abschließen</button></div>
+</section></div><footer class="foot"><p id="footerText">VACHSYSTEMS · Trainingsjournal</p></footer></main>
+<dialog id="dialog" aria-labelledby="modalHeading"><div class="dialog-head"><h2 id="modalHeading"></h2><button class="close" id="close" aria-label="Schließen">×</button></div><div id="modalContent"></div></dialog>
+
+<script type="module" src="./journal.js"></script>
+</body>
+</html>
