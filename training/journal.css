@@ -11,8 +11,55 @@ button:disabled{cursor:default;opacity:.5}
 .frame{max-width:1390px;margin:auto;padding-inline:var(--gutter)}
 .bar{background:var(--nav);color:white}
 .bar .frame{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:850;font-size:1.04rem;letter-spacing:.025em;white-space:nowrap;display:flex;align-items:center;gap:9px}
-.brand svg{display:block;color:var(--lime)}
+/* Wordmark from /css/studio-header.css, scoped to the journal header. */
+.bar .studio-brand {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  margin: 0;
+  padding: 7px 0 8px;
+  color: #fff;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 20px;
+  font-weight: 820;
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-decoration: none;
+}
+
+.bar .studio-brand i {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  width: auto;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 0;
+  background: rgba(255, 255, 255, .18);
+  box-shadow: none;
+}
+
+.bar .studio-brand i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #43e2ef;
+  transform: translateX(-68%);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+
+.bar .studio-brand:hover i::after { transform: translateX(0); }
+
+@media (max-width: 760px) {
+  .bar .studio-brand { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar .studio-brand i::after { transition: none; }
+}
 .profile{position:relative;display:flex;align-items:center;gap:8px}
 .profile select{appearance:none;background:transparent;color:#fff;border:1px solid #89958b;border-radius:4px;padding:7px 30px 8px 11px;font-weight:600}
 .profile select option{background:var(--nav);color:white}
