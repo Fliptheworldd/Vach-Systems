@@ -2,16 +2,13 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Abhängigkeiten bei KI-Systemen begrenzen | vachsystems</title>
   <meta name="description" content="Saubere Schnittstellen, portable Daten und eigene Qualitätsprüfungen erhalten Handlungsfreiheit, wenn Anbieter, Modelle oder Konditionen wechseln.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050608">
   <link rel="canonical" href="https://vachsystems.de/blog/ai-vendor-lock-in-vermeiden-open-source-vs-proprietary">
   <link rel="icon" href="../favicon.svg">
-  <link rel="stylesheet" href="../css/studio-system.css?v=20260828-5">
-  <link rel="stylesheet" href="../css/editorial-studio.css?v=20260828-2">
-  <link rel="stylesheet" href="../css/studio-header.css?v=20260828-5">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="Abhängigkeiten bei KI-Systemen begrenzen | vachsystems">
@@ -25,7 +22,6 @@
   <meta name="twitter:title" content="Abhängigkeiten bei KI-Systemen begrenzen | vachsystems">
   <meta name="twitter:description" content="Saubere Schnittstellen, portable Daten und eigene Qualitätsprüfungen erhalten Handlungsfreiheit, wenn Anbieter, Modelle oder Konditionen wechseln.">
   <meta name="twitter:image" content="https://vachsystems.de/images/vachsystems-object-og.webp">
-  <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
@@ -45,48 +41,58 @@
   },
   "image": "https://vachsystems.de/images/vachsystems-object-og.webp"
 }</script>
-</head><body class="article-shell">
-<a class="studio-skip" href="#main">Zum Inhalt springen</a>
-<header class="studio-header" data-header>
-  <nav class="studio-nav" aria-label="Hauptnavigation">
-    <a class="studio-brand" href="../" aria-label="vachsystems Startseite"><span>vachsystems</span><i aria-hidden="true"></i></a>
-    <div class="studio-links" id="studio-navigation" data-navigation>
-      <a href="../leistungen">Websites</a>
-      <a href="../loesungen">Software</a>
-      <a href="../ki-automatisierung-unternehmen">Automatisierung</a>
-      <a href="../ki-workshop-unternehmen">KI-Workshop</a>
-      <a href="../projekte">Arbeiten</a>
-      <a href="../ueber-uns">Über uns</a>
-    </div>
-    <a class="studio-nav-cta" href="../kontakt">Projekt besprechen <svg class="studio-icon-arrow" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></a>
-    <button class="studio-menu-button" type="button" aria-expanded="false" aria-controls="studio-navigation" aria-label="Menü öffnen" data-menu-button><span></span><span></span></button>
-  </nav>
-</header>
-<main id="main"><article>
-  <header class="article-masthead"><div class="article-masthead-inner"><div class="article-meta"><span>Strategie</span><time datetime="2026-06-25">25. Juni 2026</time><span>Stand: 28. August 2026</span></div><h1>Abhängigkeiten bei KI-Systemen begrenzen</h1><p class="article-lead">Saubere Schnittstellen, portable Daten und eigene Qualitätsprüfungen erhalten Handlungsfreiheit, wenn Anbieter, Modelle oder Konditionen wechseln.</p><div class="article-byline"><span>Text & Einordnung: <strong>Patrick Vach</strong></span><span>Fachliche Einordnung für Entscheider und Projektverantwortliche.</span></div></div></header>
-  <div class="article-layout"><div class="article-content">
+<link rel="stylesheet" href="/vach-studio/scroll.css">
+<link rel="stylesheet" href="/vach-studio/innen.css">
+<link rel="stylesheet" href="/vach-studio/editorial.css">
+<script defer src="/vach-studio/scroll.js"></script>
+<script defer src="/vach-studio/editorial.js"></script>
+<script defer src="/js/site-cleanup.js?v=20260828-1"></script>
+<noscript><style>.vs-menu-trigger{display:none!important}</style></noscript>
+</head><body class="v-inner"><a class="vs-skip" href="#main">Zum Inhalt springen</a>
+<header class="vs-header"><div class="vs-bar"><a class="vs-wordmark" href="/" aria-label="vachsystems Startseite"><img src="/assets/logo.webp" alt="" width="42" height="42" decoding="async"><span class="vs-brand-name">vachsystems</span></a>
+<nav class="vs-desknav" aria-label="Leistungen"><a href="/leistungen">Websites</a><a href="/loesungen">Software</a><a href="/ki-automatisierung-unternehmen">Automatisierung</a><a href="/ki-workshop-unternehmen">KI-Workshops</a><a href="/projekte">Arbeiten</a></nav>
+<div class="vs-header-actions"><a class="vs-project" href="/kontakt" aria-label="Projekt besprechen"><span class="vs-full-cta">Projekt besprechen</span><span class="vs-compact-cta">Anfragen</span></a><button type="button" class="vs-menu-trigger" aria-expanded="false" aria-controls="vs-menu"><span>Menü</span><i aria-hidden="true"></i></button></div></div>
+<nav id="vs-menu" aria-label="Menü" hidden><a href="/leistungen">Websites</a><a href="/loesungen">Software</a><a href="/ki-automatisierung-unternehmen">Automatisierung</a><a href="/ki-workshop-unternehmen">KI-Workshops</a><a href="/projekte">Arbeiten</a><a href="/ueber-uns">Über uns</a><a href="/blog/">Einblicke</a><a href="/#logotausch">Zum Website-Vergleich</a><a href="/kontakt">Kontakt</a></nav></header>
+<main id="main" tabindex="-1">
+<div class="ed-world ed-article">
+      <article><header class="ed-mast">
+        <div class="ed-lining">
+          <a class="ed-back" href="/blog/">Alle Einblicke</a>
+          <div class="ed-meta"><span>Strategie</span><time datetime="2026-06-25">25. Juni 2026</time><span>Stand: 28. August 2026</span></div>
+          <h1>Abhängigkeiten bei KI-Systemen begrenzen</h1>
+          <p class="ed-lead">Saubere Schnittstellen, portable Daten und eigene Qualitätsprüfungen erhalten Handlungsfreiheit, wenn Anbieter, Modelle oder Konditionen wechseln.</p>
+          <div class="ed-byline"><span>Text &amp; Einordnung: <strong>Patrick Vach</strong></span><span>Fachliche Einordnung für Entscheider und Projektverantwortliche.</span></div>
+        </div></header>
+        <div class="ed-progress" aria-hidden="true"><i></i></div>
+        <div class="ed-lining ed-desk">
+          <aside class="ed-margin"><details class="ed-outline">
+            <summary>In diesem Beitrag</summary><nav aria-label="Abschnitte dieses Beitrags"><a href="#beitrag-die-tatsachlichen-abhangigkeiten-sichtbar-machen">Die tatsächlichen Abhängigkeiten sichtbar machen</a><a href="#beitrag-prozesslogik-ausserhalb-des-modells-halten">Prozesslogik außerhalb des Modells halten</a><a href="#beitrag-daten-und-qualitatswissen-portabel-halten">Daten und Qualitätswissen portabel halten</a><a href="#beitrag-den-ausstieg-praktisch-prufen">Den Ausstieg praktisch prüfen</a><a href="#beitrag-quellen-weiterfuhrendes">Quellen &amp; Weiterführendes</a></nav>
+          </details></aside>
+          <div class="ed-prose">
     <p>Abhängigkeit entsteht selten durch eine einzelne Modellentscheidung. Sie wächst, wenn Datenformate, Prozesslogik, Qualitätsprüfungen und Betriebswissen untrennbar an einen Anbieter gebunden werden. Wer diese Ebenen bewusst gestaltet, erhält auch in einem dynamischen Markt Handlungsfreiheit.</p>
-    <h2>Die tatsächlichen Abhängigkeiten sichtbar machen</h2>
+    <h2 id="beitrag-die-tatsachlichen-abhangigkeiten-sichtbar-machen">Die tatsächlichen Abhängigkeiten sichtbar machen</h2>
     <p>Proprietäre und offene Modelle haben jeweils eigene Stärken. Für die Wechselbarkeit ist entscheidend, welche Teile des Systems austauschbar sind. Modellzugang, Vektorspeicher, Identitätsverwaltung, Beobachtbarkeit und Hosting können jeweils Bindungen erzeugen.</p>
     <p>Eine Architekturübersicht sollte zeigen, welche Daten wo liegen, welche Schnittstellen genutzt werden und welche Funktionen anbieterspezifisch sind. Erst daraus lässt sich ein realistisches Wechselrisiko ableiten.</p>
-    <h2>Prozesslogik außerhalb des Modells halten</h2>
+    <h2 id="beitrag-prozesslogik-ausserhalb-des-modells-halten">Prozesslogik außerhalb des Modells halten</h2>
     <p>Geschäftsregeln, Berechtigungen und Freigaben gehören in kontrollierbare Anwendungskomponenten. Ein Modell kann Inhalte strukturieren oder Vorschläge erzeugen, sollte aber nicht die einzige Stelle sein, an der wesentliche Regeln verborgen sind.</p>
     <p>Eine klar definierte Modellschnittstelle erleichtert den Vergleich verschiedener Anbieter. Sie muss Unterschiede in Ausgabeformat, Kontext und Werkzeugnutzung berücksichtigen, statt vollständige Gleichheit vorzutäuschen.</p>
-    <h2>Daten und Qualitätswissen portabel halten</h2>
+    <h2 id="beitrag-daten-und-qualitatswissen-portabel-halten">Daten und Qualitätswissen portabel halten</h2>
     <p>Eigene Dokumente, Metadaten, Testfälle und Bewertungen sind langfristig wertvoller als ein einzelner Prompt. Sie sollten in nachvollziehbaren Formaten gespeichert und unabhängig von einer Herstelleroberfläche gepflegt werden.</p>
     <p>Eine eigene Testmenge macht einen Modellwechsel messbar. Sie zeigt, ob die neue Variante fachlich mindestens gleichwertig ist und wo der Prozess angepasst werden muss.</p>
-    <h2>Den Ausstieg praktisch prüfen</h2>
+    <h2 id="beitrag-den-ausstieg-praktisch-prufen">Den Ausstieg praktisch prüfen</h2>
     <p>Verträge sollten Datenexport, Löschung, Aufbewahrung, Preisänderungen und das Ende des Dienstes abdecken. Technisch lohnt sich ein begrenzter Wechseltest, bevor eine Lösung geschäftskritisch wird.</p>
-    <p>Das Ziel ist nicht vollständige Anbieterunabhängigkeit um jeden Preis. Es ist eine bewusste Bindung mit bekanntem Nutzen, dokumentierten Grenzen und einem realistischen Ausweg.</p><section class="sources"><h2>Quellen & Weiterführendes</h2><ul><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST: AI Risk Management Framework</a></li><li><a href="https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/KI/Generative_KI-Modelle.html" target="_blank" rel="noopener noreferrer">BSI: Chancen und Risiken generativer KI-Modelle</a></li></ul></section><p class="editorial-note">Die genannten Rahmenwerke dienen der fachlichen Einordnung. Architektur, Datenschutz und Wirtschaftlichkeit müssen für den konkreten Einsatzfall geprüft werden.</p></div><aside class="article-aside" aria-label="Artikelhinweise"><div class="article-aside-block"><small>Autor</small><p>Patrick Vach<br>Inhaber, vachsystems</p></div><div class="article-aside-block"><small>Stand</small><p>28. August 2026</p></div><div class="article-aside-block"><small>Themen</small><p>Digitale Produkte, Automatisierung und verantwortbarer KI-Einsatz.</p></div><div class="article-aside-block"><small>Zurück</small><a href="/blog/">Alle Einblicke</a></div></aside></div>
-</article><section class="cta-stage"><div class="cta-inner reveal"><p class="page-kicker">Ihr Vorhaben</p><h2>Machen wir aus der Einordnung einen konkreten nächsten Schritt.</h2><div class="cta-row"><p>Wir betrachten Aufgabe, Daten und Verantwortlichkeiten gemeinsam und entwickeln daraus einen tragfähigen Lösungsweg.</p><a class="button light" href="../kontakt"><span>Projekt besprechen</span><svg class="studio-icon-arrow" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></a></div></div></section></main>
-<footer class="studio-footer">
-  <div class="studio-footer-main">
-    <a class="studio-brand" href="../" aria-label="vachsystems Startseite"><span>vachsystems</span><i aria-hidden="true"></i></a>
-    <div class="studio-footer-links"><span>Leistungen</span><a href="../leistungen">Websites</a><a href="../loesungen">Software</a><a href="../ki-automatisierung-unternehmen">Automatisierung</a><a href="../ki-workshop-unternehmen">KI-Workshop</a></div>
-    <div class="studio-footer-links"><span>vachsystems</span><a href="../projekte">Arbeiten</a><a href="../ueber-uns">Über uns</a><a href="../blog/">Einblicke</a><a href="../kontakt">Kontakt</a></div>
-  </div>
-  <div class="studio-footer-legal"><span>© 2026 vachsystems · Berlin · ohne Werbetracking</span><div><a href="../impressum">Impressum</a><a href="../datenschutz">Datenschutz</a></div></div>
-</footer>
-<script src="../js/studio-system.js?v=20260828-3" defer></script>
-<script src="../js/site-cleanup.js?v=20260828-1" defer></script>
+    <p>Das Ziel ist nicht vollständige Anbieterunabhängigkeit um jeden Preis. Es ist eine bewusste Bindung mit bekanntem Nutzen, dokumentierten Grenzen und einem realistischen Ausweg.</p><section class="sources"><h2 id="beitrag-quellen-weiterfuhrendes">Quellen &amp; Weiterführendes</h2><ul><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST: AI Risk Management Framework</a></li><li><a href="https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/KI/Generative_KI-Modelle.html" target="_blank" rel="noopener noreferrer">BSI: Chancen und Risiken generativer KI-Modelle</a></li></ul></section><p class="editorial-note">Die genannten Rahmenwerke dienen der fachlichen Einordnung. Architektur, Datenschutz und Wirtschaftlichkeit müssen für den konkreten Einsatzfall geprüft werden.</p></div>
+          <aside class="ed-facts" aria-label="Artikelhinweise"><div class="ed-fact"><span>Autor</span><p>Patrick Vach<br>Inhaber, vachsystems</p></div><div class="ed-fact"><span>Stand</span><p>28. August 2026</p></div><div class="ed-fact"><span>Themen</span><p>Digitale Produkte, Automatisierung und verantwortbarer KI-Einsatz.</p></div><p class="ed-return"><a href="/blog/">Alle Einblicke</a></p></aside>
+        </div>
+      </article>
+      <div class="ed-lining"><section class="ed-close">
+        <h2>Machen wir aus der Einordnung einen konkreten nächsten Schritt.</h2>
+        <div><p>Wir betrachten Aufgabe, Daten und Verantwortlichkeiten gemeinsam und entwickeln daraus einen tragfähigen Lösungsweg.</p>
+        <a href="../kontakt">Projekt besprechen</a></div>
+        </section></div>
+    </div>
+</main>
+<footer class="vs-footer"><div class="vs-foot-top"><a class="vs-wordmark" href="/" aria-label="vachsystems Startseite"><img src="/assets/logo.webp" alt="" width="42" height="42" decoding="async"><span class="vs-brand-name">vachsystems</span></a>
+<nav aria-label="Weitere Informationen"><a href="/projekte">Arbeiten</a><a href="/ueber-uns">Über uns</a><a href="/blog/">Einblicke</a><a href="/kontakt">Kontakt</a></nav></div>
+<nav class="vi-foot-services" aria-label="Leistungen"><a href="/leistungen">Websites</a><a href="/loesungen">Software</a><a href="/ki-automatisierung-unternehmen">Automatisierung</a><a href="/ki-workshop-unternehmen">KI-Workshops</a></nav><div class="vs-foot-bottom"><span>© 2026 vachsystems · Berlin · ohne Werbetracking</span><div><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div></footer>
 </body></html>

@@ -2,15 +2,13 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Automatisierung &amp; KI für Unternehmen | vachsystems</title>
   <meta name="description" content="Sinnvolle Automatisierung für wiederkehrende Abläufe: Systeme verbinden, Daten sauber verarbeiten und KI kontrolliert einsetzen.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050608">
   <link rel="canonical" href="https://vachsystems.de/ki-automatisierung-unternehmen">
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="css/studio-system.css?v=20260828-5">
-  <link rel="stylesheet" href="css/studio-header.css?v=20260828-5">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="Automatisierung &amp; KI für Unternehmen | vachsystems">
@@ -24,7 +22,6 @@
   <meta name="twitter:title" content="Automatisierung &amp; KI für Unternehmen | vachsystems">
   <meta name="twitter:description" content="Sinnvolle Automatisierung für wiederkehrende Abläufe: Systeme verbinden, Daten sauber verarbeiten und KI kontrolliert einsetzen.">
   <meta name="twitter:image" content="https://vachsystems.de/images/vachsystems-object-og.webp">
-  <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -42,50 +39,54 @@
   },
   "areaServed": "DE"
 }</script>
-</head><body>
-<a class="studio-skip" href="#main">Zum Inhalt springen</a>
-<header class="studio-header" data-header>
-  <nav class="studio-nav" aria-label="Hauptnavigation">
-    <a class="studio-brand" href="/" aria-label="vachsystems Startseite"><span>vachsystems</span><i aria-hidden="true"></i></a>
-    <div class="studio-links" id="studio-navigation" data-navigation>
-      <a href="leistungen">Websites</a>
-      <a href="loesungen">Software</a>
-      <a href="ki-automatisierung-unternehmen" aria-current="page">Automatisierung</a>
-      <a href="ki-workshop-unternehmen">KI-Workshop</a>
-      <a href="projekte">Arbeiten</a>
-      <a href="ueber-uns">Über uns</a>
+<link rel="stylesheet" href="/vach-studio/scroll.css">
+<link rel="stylesheet" href="/vach-studio/innen.css">
+<link rel="stylesheet" href="/vach-studio/services.css">
+<script defer src="/vach-studio/scroll.js"></script>
+<script defer src="/vach-studio/services.js"></script>
+<script defer src="/js/site-cleanup.js?v=20260828-1"></script>
+<noscript><style>.vs-menu-trigger{display:none!important}</style></noscript>
+</head><body class="v-inner"><a class="vs-skip" href="#main">Zum Inhalt springen</a>
+<header class="vs-header"><div class="vs-bar"><a class="vs-wordmark" href="/" aria-label="vachsystems Startseite"><img src="/assets/logo.webp" alt="" width="42" height="42" decoding="async"><span class="vs-brand-name">vachsystems</span></a>
+<nav class="vs-desknav" aria-label="Leistungen"><a href="/leistungen">Websites</a><a href="/loesungen">Software</a><a href="/ki-automatisierung-unternehmen" aria-current="page">Automatisierung</a><a href="/ki-workshop-unternehmen">KI-Workshops</a><a href="/projekte">Arbeiten</a></nav>
+<div class="vs-header-actions"><a class="vs-project" href="/kontakt" aria-label="Projekt besprechen"><span class="vs-full-cta">Projekt besprechen</span><span class="vs-compact-cta">Anfragen</span></a><button type="button" class="vs-menu-trigger" aria-expanded="false" aria-controls="vs-menu"><span>Menü</span><i aria-hidden="true"></i></button></div></div>
+<nav id="vs-menu" aria-label="Menü" hidden><a href="/leistungen">Websites</a><a href="/loesungen">Software</a><a href="/ki-automatisierung-unternehmen" aria-current="page">Automatisierung</a><a href="/ki-workshop-unternehmen">KI-Workshops</a><a href="/projekte">Arbeiten</a><a href="/ueber-uns">Über uns</a><a href="/blog/">Einblicke</a><a href="/#logotausch">Zum Website-Vergleich</a><a href="/kontakt">Kontakt</a></nav></header>
+<main id="main" tabindex="-1">
+<div class="svc svc-automation">
+  <section class="svc-hero svc-route" data-routing>
+    <div class="svc-shell svc-fold-inner">
+      <div class="svc-lead">
+        <h1>Was darf von selbst <em>weiter?</em></h1>
+        <p>Automatisierung übernimmt den Weg zwischen E-Mail, Dokument und Fachsystem. Sie legen fest, welche Regeln gelten und an welcher Stelle ein Mensch entscheidet.</p>
+        <a class="svc-link" href="/kontakt">Ablauf besprechen</a>
+      </div>
+      <figure class="svc-circuit" aria-labelledby="automation-map-title">
+        <div class="svc-circuit-top"><h2 id="automation-map-title">Eine Rechnung auf dem Prüfweg.</h2><p>Beispielablauf</p></div>
+        <div class="svc-board" data-route-board data-branch="pass">
+          <canvas data-circuit aria-hidden="true"></canvas>
+          <span class="svc-board-label svc-label-in">Eingang</span><span class="svc-board-label svc-label-rule">Pflichtfelder</span>
+          <span class="svc-board-label svc-label-pass">Zur Freigabe</span><span class="svc-board-label svc-label-stop">Zur Klärung</span>
+        </div>
+        <figcaption class="svc-route-result">
+          <div class="svc-choices" role="group" aria-label="Beispielrechnung auswählen" data-route-controls hidden>
+            <button type="button" aria-pressed="true" data-branch="pass">Vollständig</button><button type="button" aria-pressed="false" data-branch="stop">Bestellnummer fehlt</button>
+          </div>
+          <p data-route-result aria-live="polite">Die Bestellnummer ist vorhanden. Die Rechnung liegt mit ihrer Quelle zur fachlichen Freigabe bereit.</p>
+          <noscript><p>Fehlt die Bestellnummer, bleibt die Rechnung zur Klärung im Einkauf.</p></noscript>
+        </figcaption>
+      </figure>
     </div>
-    <a class="studio-nav-cta" href="kontakt">Projekt besprechen <svg class="studio-icon-arrow" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></a>
-    <button class="studio-menu-button" type="button" aria-expanded="false" aria-controls="studio-navigation" aria-label="Menü öffnen" data-menu-button><span></span><span></span></button>
-  </nav>
-</header>
-<main id="main">
-<section class="page-hero"><div class="page-hero-inner">
-  <div class="reveal"><p class="page-kicker">Automatisierung & KI</p><h1>Weniger Handarbeit.<br><span>Mehr Verlässlichkeit.</span></h1></div>
-  <div class="page-hero-aside reveal"><p>Wir verbinden Systeme, strukturieren wiederkehrende Abläufe und setzen KI dort ein, wo sie einen klaren, kontrollierbaren Nutzen bringt.</p><div class="hero-tags"><span>Workflows</span><span>Dokumente</span><span>Datenflüsse</span><span>KI-Assistenten</span></div></div>
-</div></section>
-<section class="section"><div class="section-inner"><div class="section-head reveal"><div><p class="section-label">Der Prozess gibt die Richtung vor</p><h2>Automatisierung beginnt mit einem klaren Ablauf.</h2></div><p>Wiederkehrende Arbeit, eindeutige Regeln und prüfbare Ergebnisse bilden die Grundlage. Die Technik wird passend dazu ausgewählt.</p></div>
-  <figure class="automation-map reveal" aria-labelledby="automation-map-title"><figcaption id="automation-map-title">Beispiel eines kontrollierten Informationsflusses</figcaption>
-    <div class="automation-entry"><span>E-Mail</span><span>Formular</span><span>Dokument</span></div>
-    <div class="automation-core"><p>Ordnen</p><strong>Information wird dort nutzbar, wo sie gebraucht wird.</strong><div><span>Regeln prüfen</span><span>Kontext ergänzen</span><span>Unsicherheit markieren</span></div></div>
-    <div class="automation-exit"><span>CRM / ERP</span><span>Freigabe</span><span>Benachrichtigung</span></div>
-    <p class="automation-human">Kritische Entscheidungen bleiben beim Menschen.</p>
-  </figure>
-</div></section>
-<section class="section dark method-section"><div class="section-inner"><div class="method-story">
-    <div class="method-lead reveal"><p class="section-label">Kontrolle ist Teil des Systems</p><h2>Verantwortung bleibt im Ablauf sichtbar.</h2><p>Eindeutige Eingaben, Regeln, Fehlerwege und Zuständigkeiten werden von Anfang an als Teil der Lösung entwickelt.</p></div>
-    <div class="method-notes"><article class="method-note reveal"><span>Eingang</span><div><h3>Herkunft bleibt sichtbar</h3><p>Quelle, Format und Berechtigung werden erfasst, bevor Informationen weiterverarbeitet werden.</p></div></article><article class="method-note reveal"><span>Prüfung</span><div><h3>Regeln greifen vor der Aktion</h3><p>Pflichtfelder, Plausibilität und mögliche Risiken werden transparent kontrolliert.</p></div></article><article class="method-note reveal"><span>Verarbeitung</span><div><h3>Systeme übernehmen Routine</h3><p>Daten werden übertragen, ergänzt oder für eine Entscheidung vorbereitet.</p></div></article><article class="method-note reveal"><span>Freigabe</span><div><h3>Menschen behalten Verantwortung</h3><p>Kritische Fälle landen mit Kontext und Verlauf bei der richtigen Person.</p></div></article></div>
-  </div></div></section>
-<section class="section"><div class="section-inner"><div class="section-head reveal"><div><p class="section-label">Sicher einführen</p><h2>Klein starten. Messen. Kontrolliert erweitern.</h2></div><p>Ein begrenzter Pilot zeigt schneller als ein großes Konzeptpapier, ob Qualität, Zeitgewinn und Akzeptanz tatsächlich stimmen.</p></div><div class="editorial-grid"><article class="editorial-item reveal"><small>Pilot</small><h3>Eine Aufgabe, ein klares Ziel.</h3><p>Volumen, Aufwand und Qualitätsmaß werden vorab definiert.</p></article><article class="editorial-item reveal"><small>Kontrolle</small><h3>Ausnahmen sind Teil des Designs.</h3><p>Unsicherheit wird sichtbar und führt in einen sicheren Prüfweg.</p></article><article class="editorial-item reveal"><small>Betrieb</small><h3>Ergebnisse bleiben nachvollziehbar.</h3><p>Versionen, Kosten und Entscheidungen lassen sich später prüfen.</p></article></div></div></section>
-<section class="cta-stage"><div class="cta-inner reveal"><p class="page-kicker">Ihr Vorhaben</p><h2>Welche wiederkehrende Aufgabe soll verlässlich leichter werden?</h2><div class="cta-row"><p>Wir analysieren den tatsächlichen Ablauf und entwickeln daraus eine passende, kontrollierbare Lösung.</p><a class="button light" href="kontakt"><span>Ablauf besprechen</span><svg class="studio-icon-arrow" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></a></div></div></section></main>
-<footer class="studio-footer">
-  <div class="studio-footer-main">
-    <a class="studio-brand" href="/" aria-label="vachsystems Startseite"><span>vachsystems</span><i aria-hidden="true"></i></a>
-    <div class="studio-footer-links"><span>Leistungen</span><a href="leistungen">Websites</a><a href="loesungen">Software</a><a href="ki-automatisierung-unternehmen">Automatisierung</a><a href="ki-workshop-unternehmen">KI-Workshop</a></div>
-    <div class="studio-footer-links"><span>vachsystems</span><a href="projekte">Arbeiten</a><a href="ueber-uns">Über uns</a><a href="blog/">Einblicke</a><a href="kontakt">Kontakt</a></div>
-  </div>
-  <div class="studio-footer-legal"><span>© 2026 vachsystems · Berlin · ohne Werbetracking</span><div><a href="impressum">Impressum</a><a href="datenschutz">Datenschutz</a></div></div>
-</footer>
-<script src="js/studio-system.js?v=20260828-3" defer></script>
-<script src="js/site-cleanup.js?v=20260828-1" defer></script>
+  </section>
+  <section class="svc-shell svc-pair"><div class="svc-section-head"><h2>Die Regel vor <em>der Aktion.</em></h2></div><div class="svc-notes">
+    <div><h3>Woher kommt der Vorgang?</h3><p>E-Mail, Formular oder Dokument liefern die Eingabe. Quelle, Format und Berechtigung bleiben am Vorgang. Ein KI-Assistent kann Informationen ordnen und relevanten Kontext ergänzen.</p></div>
+    <div><h3>Was kann das System prüfen?</h3><p>Pflichtfelder, Plausibilität und definierte Risiken entscheiden über den nächsten Schritt. Unsicherheit wird sichtbar. Routinefälle gehen ins CRM oder ERP oder lösen eine Benachrichtigung aus.</p></div>
+    <div><h3>Wer übernimmt die Ausnahme?</h3><p>Der zuständige Mensch erhält Quelle, Kontext und bisherigen Verlauf. Kritische Entscheidungen und Freigaben bleiben bei den Verantwortlichen.</p></div>
+  </div></section>
+  <section class="svc-shell svc-prose"><h2>Mit einem Ablauf <em>anfangen.</em></h2><p>Für den Pilot wählen wir eine wiederkehrende Aufgabe, legen Volumen, Aufwand und Qualitätsmaß fest und testen auch die Ausnahmen. Erst wenn Qualität, Zeitgewinn und Akzeptanz stimmen, erweitern wir den Ablauf. Versionen, Kosten und Entscheidungen bleiben im Betrieb nachvollziehbar.</p></section>
+  <section class="svc-close"><div class="svc-shell"><h2>Welche Aufgabe liegt <em>jeden Montag</em> wieder da?</h2><div><p>Zeigen Sie uns ihren Weg vom Eingang bis zur Entscheidung. Wir prüfen, welcher Teil sich verlässlich automatisieren lässt.</p><a class="svc-link" href="/kontakt">Ablauf besprechen</a></div></div></section>
+</div>
+</main>
+<footer class="vs-footer"><div class="vs-foot-top"><a class="vs-wordmark" href="/" aria-label="vachsystems Startseite"><img src="/assets/logo.webp" alt="" width="42" height="42" decoding="async"><span class="vs-brand-name">vachsystems</span></a>
+<nav aria-label="Weitere Informationen"><a href="/projekte">Arbeiten</a><a href="/ueber-uns">Über uns</a><a href="/blog/">Einblicke</a><a href="/kontakt">Kontakt</a></nav></div>
+<nav class="vi-foot-services" aria-label="Leistungen"><a href="/leistungen">Websites</a><a href="/loesungen">Software</a><a href="/ki-automatisierung-unternehmen">Automatisierung</a><a href="/ki-workshop-unternehmen">KI-Workshops</a></nav><div class="vs-foot-bottom"><span>© 2026 vachsystems · Berlin · ohne Werbetracking</span><div><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div></footer>
 </body></html>
