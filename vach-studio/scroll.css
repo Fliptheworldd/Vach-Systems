@@ -164,10 +164,7 @@ a{color:inherit}
   letter-spacing: .15em;
 }
 .vs-scroll-cue i { display: block; width: 1px; height: 29px; background: linear-gradient(#1b444a,#74e9ff); position: relative; }
-.vs-scroll-cue i::after {
-  content: ""; position: absolute; bottom: 1px; left: -3px;
-  width: 6px; height: 6px; border: solid #74e9ff; border-width: 0 1px 1px 0; transform: rotate(45deg);
-}
+
 .vs-iris {
   opacity: 0;
   background: radial-gradient(ellipse at 50% 49%, #c4f6ff 0%,#45c6e8 15%,#157492 44%,transparent 83%);
