@@ -1,0 +1,203 @@
+#logotausch {
+  --lt-ink: #17141a;
+  --lt-paper: #33d8ed;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--lt-paper);
+  color: var(--lt-ink);
+  text-align: left;
+  overflow: clip;
+  padding: clamp(4.5rem, 11vw, 8.5rem) clamp(1.25rem, 6vw, 6.5rem);
+  font-family: Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+#logotausch *, #logotausch *::before, #logotausch *::after { box-sizing: border-box }
+#logotausch .lt-grid {
+  max-width: 76rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template:
+    "heading" auto
+    "stage" auto
+    "next" auto / minmax(0, 1fr);
+}
+#logotausch .lt-intro { grid-area: heading }
+#logotausch h2 {
+  margin: 0;
+  color: var(--lt-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(3.55rem, 12vw, 7.7rem);
+  line-height: .96;
+  letter-spacing: -.082em;
+  font-weight: 650;
+}
+#logotausch h2 em { display: block; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.085em; line-height: .99 }
+#logotausch .lt-intro p { margin: 1.15rem 0 0; font-size: clamp(1rem, 2vw, 1.22rem); line-height: 1.45; color: var(--lt-ink) }
+#logotausch .lt-stage { grid-area: stage; margin-top: 1.85rem; min-width: 0 }
+#logotausch .lt-window {
+  background: #fff;
+  border: 1px solid var(--lt-ink);
+  border-radius: .65rem;
+  box-shadow: .32rem .32rem 0 #21181a;
+  color: #141322;
+  overflow: hidden;
+  isolation: isolate;
+}
+#logotausch .lt-chrome {
+  display: flex;
+  height: 1.8rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 .85rem;
+  border-bottom: 1px solid #dcdbe1;
+  background: #f5f4f6;
+  color: #595662;
+  font: .75rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+#logotausch .lt-dots { display: flex; gap: .22rem }
+#logotausch .lt-dots i { display: block; width: .32rem; height: .32rem; border-radius: 50%; background: #98949e }
+#logotausch .lt-template-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(1rem, 3vw, 1.6rem); min-height: 4.25rem; background: white; }
+#logotausch .lt-lockup, #logotausch .lt-names { display: flex; align-items: center; }
+#logotausch .lt-lockup { gap: .65rem }
+#logotausch .lt-names { flex-direction: column; align-items: flex-start }
+#logotausch .lt-names b { color: #161721; font-size: 1.25rem; line-height: 1; font-weight: 800; letter-spacing: -.075em; }
+#logotausch .lt-names small { color: #474652; font-size: .75rem; line-height: 1.3; letter-spacing: .01em; margin-top: .13rem; }
+#logotausch .lt-mark { position: relative; display: block; width: 1.9rem; height: 1.9rem; }
+#logotausch .lt-mark::before, #logotausch .lt-mark::after { content: ''; position: absolute; }
+#logotausch [data-look="werk"] .lt-mark::before { inset: 9% 9% 9% 25%; transform: skew(-20deg); background: repeating-linear-gradient(to right,#1b4260 0 27%,transparent 27% 37%); }
+#logotausch [data-look="salon"] .lt-mark::before, #logotausch [data-look="salon"] .lt-mark::after { width: 66%; height: 76%; border: 2px solid #784761; border-radius: 52% 52% 48% 48%; left: 7%; top: 11%; transform: rotate(-27deg); }
+#logotausch [data-look="salon"] .lt-mark::after { left: 32%; transform: rotate(27deg) }
+#logotausch [data-look="salon"] .lt-names b { color: #623e55; font: italic 1.38rem/1 Georgia, serif; letter-spacing: -.08em; }
+#logotausch [data-look="haus"] .lt-mark::before { inset: 10% 12%; background: #695540; clip-path: polygon(0 40%,50% 0,100% 40%,100% 100%,62% 100%,62% 62%,38% 62%,38% 100%,0 100%) }
+#logotausch [data-look="haus"] .lt-names b { color: #5c4938; font: 600 1.1rem/1.1 Georgia, serif; letter-spacing: .05em; }
+#logotausch .lt-template-menu { display: grid; width: 1.25rem; gap: .22rem }
+#logotausch .lt-template-menu i { display: block; height: 2px; background: #696572 }
+#logotausch .lt-template-hero {
+  min-height: clamp(12.9rem, 27vw, 19rem);
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  padding: clamp(1.14rem, 3vw, 2rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(125deg,#f7f5ff 1%,#e7e0f9 52%,#cbbeec 100%);
+}
+#logotausch .lt-globe {
+  position: absolute; right: -14%; top: -60%;
+  width: 73%; aspect-ratio: 1; border-radius: 50%; transform: rotate(-24deg);
+  background: radial-gradient(ellipse at 38% 30%,#eeebff 3%,#d1c0ee 32%,#a392d5 61%,#7560b3 85%);
+  opacity: .8;
+}
+#logotausch .lt-fine-ring { position: absolute; width: 67%; aspect-ratio: 1.3; border: 1px solid #fff9; border-radius: 50%; right: -16%; top: -18%; transform: rotate(-38deg); }
+#logotausch .lt-template-title { max-width: 94%; position: relative; color: #2b2542; font-family: Arial, Helvetica, sans-serif; font-size: clamp(1.55rem, 4vw, 2.85rem); line-height: 1.02; letter-spacing: -.064em; font-weight: 650; hyphens: manual; overflow-wrap: break-word; }
+#logotausch .lt-controls { display: flex; align-items: center; flex-wrap: wrap; column-gap: 1.25rem; row-gap: .35rem; margin-top: 1.25rem; }
+#logotausch .lt-controls button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; font: 600 .97rem/1.2 Arial, Helvetica, sans-serif; cursor: pointer; touch-action: manipulation; letter-spacing: -.02em; }
+#logotausch .lt-swap { background: var(--lt-ink); color: #fff5eb; border: 1px solid var(--lt-ink); border-radius: 999px; padding: .65rem 1.35rem; }
+#logotausch .lt-swap:active { transform: translateY(1px) }
+#logotausch .lt-share { background: transparent; color: var(--lt-ink); border: 0; border-radius: .2rem; padding: .6rem .25rem; text-decoration: underline; text-underline-offset: .24em; }
+#logotausch :is(a,button,input):focus-visible { outline: 3px solid #191a64; outline-offset: 4px; }
+#logotausch .lt-verdict, #logotausch .lt-share-status, #logotausch .lt-fallback { font: 500 1rem/1.4 Arial, Helvetica, sans-serif; margin: .85rem 0 0; max-width: 42ch; color: var(--lt-ink) }
+#logotausch .lt-verdict { min-height: 2.8em; }
+#logotausch .lt-share-status:empty, #logotausch [hidden] { display: none }
+#logotausch .lt-fallback { display: block; }
+#logotausch .lt-fallback input { display: block; width: 100%; margin-top: .35rem; font-size: 1rem; padding: .6rem; color: var(--lt-ink); background: #fff9f3; border: 1px solid var(--lt-ink); border-radius: .2rem; }
+#logotausch .lt-next { grid-area: next; margin-top: 1.3rem; }
+#logotausch .lt-next a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: .24em; text-decoration: underline; font: 600 .92rem/1.3 Arial, Helvetica, sans-serif; color: var(--lt-ink); }
+@media (min-width: 52rem) {
+  #logotausch .lt-grid { column-gap: clamp(2.5rem,6vw,6.2rem); grid-template: "heading stage" auto "next stage" 1fr / minmax(0,.84fr) minmax(0,1.16fr); }
+  #logotausch .lt-stage { margin-top: .25rem; }
+  #logotausch .lt-next { align-self: end; margin-bottom: 3.3rem; }
+}
+
+/* Printed brand samples run through a shallow, fixed metal gate. */
+#logotausch .lt-gate {
+  --slot: clamp(9.1rem, 28vw, 11.6rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: var(--slot);
+  height: 3.14rem;
+  border: 1px solid #a6a29c;
+  border-radius: .26rem;
+  background: #d7d2c7;
+  box-shadow: inset 0 1px 3px #201c1933, 0 1px 0 white;
+}
+#logotausch .lt-gate::before, #logotausch .lt-gate::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  inset: 0;
+}
+#logotausch .lt-gate::before {
+  background: linear-gradient(90deg, #39352c50 0, #9c978a22 1.6%, transparent 6%, transparent 94%, #695e4a22 97.8%, #39352c55);
+  box-shadow: inset 0 1px 2px #34312925, inset 0 -1px 1px #3431291f;
+}
+#logotausch .lt-gate::after {
+  background: linear-gradient(106deg, transparent 10%, #ffffff12 26%, #ffffff88 39%, #ffffff11 46%, transparent 62%);
+  opacity: 0;
+  transform: translateX(100%);
+}
+#logotausch .lt-gate[data-moving]::after {
+  animation: lt-skate .45s cubic-bezier(.15,.55,.3,1) both;
+}
+#logotausch .lt-reel {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transform: translate3d(-100%,0,0);
+}
+#logotausch .lt-gate[data-moving] .lt-reel { will-change: transform }
+#logotausch .lt-reel .lt-lockup {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  gap: .5rem;
+  padding: 0 .58rem 0 1.05rem;
+  background: radial-gradient(ellipse at 42% 0%, #fffefb, transparent 74%), linear-gradient(104deg,#eeece4,#f9f8f2 63%,#eae6d9);
+  border-left: 1px solid #fffc;
+  border-right: 1px dotted #b7ad9e;
+}
+#logotausch .lt-reel .lt-lockup::before {
+  content: '';
+  position: absolute;
+  left: .28rem;
+  top: 0;
+  bottom: 0;
+  width: .15rem;
+  background: radial-gradient(circle at center, #aaa394 0 .9px, transparent 1.3px) center .1rem/.15rem .48rem repeat-y;
+}
+#logotausch .lt-reel .lt-lockup[data-look="salon"] { background: linear-gradient(110deg,#f3e5e6,#fff6f5 70%,#efdcdd) }
+#logotausch .lt-reel .lt-lockup[data-look="haus"] { background: linear-gradient(110deg,#e7e0d1,#faf2e5 70%,#e7dccc) }
+#logotausch .lt-reel .lt-mark { flex: 0 0 1.9rem }
+#logotausch .lt-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#logotausch .lt-printed { font-weight: 600; letter-spacing: -.025em }
+#logotausch .lt-type-mask {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+}
+#logotausch .lt-type-ink {
+  display: block;
+  animation: lt-strike .23s cubic-bezier(.17,.72,.26,1) both;
+  animation-delay: calc(.10s + var(--lt-word) * .017s);
+}
+@keyframes lt-skate {
+  0% { opacity: 0; transform: translateX(-80%) }
+  24% { opacity: .8 }
+  100% { opacity: 0; transform: translateX(90%) }
+}
+@keyframes lt-strike {
+  from { transform: translateY(105%); opacity: .05 }
+  to { transform: translateY(0); opacity: 1 }
+}
+@media (prefers-reduced-motion:reduce) {
+  #logotausch .lt-type-ink, #logotausch .lt-gate[data-moving]::after { animation: none }
+}
