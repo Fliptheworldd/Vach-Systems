@@ -1,0 +1,123 @@
+.dp-proof {
+  --dp-paper: #ece5d2;
+  --dp-black: #201e1a;
+  --dp-red: #b63120;
+  --dp-gutter: max(var(--vs-gutter, 6vw), env(safe-area-inset-left));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--dp-black);
+  background-color: var(--dp-paper);
+  background-image:
+    repeating-linear-gradient(3deg, #fff4 0 1px, transparent 1px 5px),
+    radial-gradient(#4c362415 .51px, transparent .9px),
+    linear-gradient(115deg,#e7dfca, #efe8d8 51%, #e8dfcd);
+  background-size: 100% 11px, 3px 4px, 100% 100%;
+}
+.dp-proof *, .dp-end * {box-sizing: border-box}
+.dp-proof a:focus-visible, .dp-proof button:focus-visible, .dp-proof input:focus-visible {outline: 3px solid #83261c; outline-offset: 4px}
+.dp-proof .dp-sheet, .dp-end .dp-end-inner {padding-inline: var(--dp-gutter, var(--vs-gutter, 6vw)); max-width: 1640px; margin-inline: auto}
+.dp-sheet {padding-block: clamp(36px, 6vw, 100px) clamp(53px, 7.7vw, 130px)}
+.dp-topline {display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1.5px solid var(--dp-black); padding-bottom: 11px}
+.dp-topline h2, .dp-caption, .dp-share-note, .dp-copy {font: 600 .72rem/1.35 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .045em}
+.dp-topline h2, .dp-caption {text-transform: uppercase; margin: 0}
+.dp-topline h2 span {display:inline-block; padding: 0 .45em; color: var(--dp-red)}
+.dp-register {border-radius: 50%; width: 14px; height: 14px; border: 1px solid currentColor; position: relative; margin-right: 5px}
+.dp-register::after, .dp-register::before {content: ""; position: absolute; background: currentColor}
+.dp-register::after {width: 21px; height: 1px; top: 5.5px; left: -4px}
+.dp-register::before {width: 1px; height: 21px; left: 5.5px; top: -4px}
+.dp-impression {position: relative; isolation: isolate; padding: clamp(34px, 5vw, 76px) 0 clamp(30px, 3.8vw, 67px)}
+.dp-slogan {
+  position: relative; z-index: 1; width: fit-content; margin: 0 0 0 -.061em;
+  font: 800 clamp(66px, 14.8vw, 237px)/.79 Arial, Helvetica, sans-serif;
+  letter-spacing: -.085em; white-space: nowrap; overflow-wrap: normal;
+}
+.dp-sr {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.dp-slogan > [aria-hidden] {display: block}
+.dp-slogan > [aria-hidden] + [aria-hidden] {margin-top: .025em}
+.dp-prefix, .dp-period {position: relative}
+.dp-period {color: var(--dp-red)}
+.dp-hyphen {display: inline-block; transform: scaleX(.70); transform-origin: 0 .5em}
+.dp-prefix i {position: absolute; z-index: 1; pointer-events: none; inset: .15em -.045em .04em -.035em; transform: rotate(-9deg)}
+.dp-prefix i::before, .dp-prefix i::after {
+  content: ""; position: absolute; left: 0; width: 100%; background: var(--dp-red); transform-origin: left center;
+  transform: scaleX(var(--dp-line, 0)); clip-path: polygon(0 41%, 6% 20%, 31% 9%, 57% 19%, 85% 4%, 98% 17%, 100% 63%, 71% 75%, 47% 65%, 24% 85%, 3% 96%);
+}
+.dp-prefix i::before {top: 37%; height: .073em}
+.dp-prefix i::after {top: 52%; left: 3%; height: .045em; rotate: -1deg}
+.dp-print-art {
+  color: var(--dp-red); pointer-events: none; position: absolute; overflow: hidden;
+  right: min(4vw,70px); top: 5%; width: clamp(95px, 20.5vw, 335px); aspect-ratio: 1.04;
+  opacity: .94; transform: rotate(-14deg); mix-blend-mode: multiply;
+}
+.dp-finger {width: 100%; height: 100%; display: block}
+.dp-bottom {border-top: 1.5px solid var(--dp-black); padding-top: clamp(20px, 2.8vw, 46px); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(26px, 8vw, 160px)}
+.dp-caption {color: #564d43; font-size: .68rem}
+.dp-lockup {position: relative; display: flex; gap: .21em; align-items: center; min-height: 1.25em; font-size: clamp(43px, 4.8vw, 78px); margin-block: .13em .2em; width: fit-content}
+.dp-symbol {display: block; width: .79em; height: .79em; position: relative; flex: none; overflow: hidden}
+.dp-symbol::before, .dp-symbol::after {content:""; display:block;position:absolute;inset:0;background:currentColor}
+.dp-lockup[data-maker="kant"] .dp-symbol::before {clip-path:polygon(0 0,38% 0,38% 68%,100% 68%,100% 100%,0 100%)}
+.dp-lockup[data-maker="kant"] .dp-symbol::after {clip-path:polygon(53% 0,100% 0,100% 54%,53% 54%,53% 37%,81% 37%,81% 19%,53% 19%)}
+.dp-lockup[data-maker="ast"] .dp-symbol::before {clip-path:polygon(0 100%,32% 26%,47% 26%,20% 100%,36% 100%,64% 0,83% 0,61% 100%)}
+.dp-lockup[data-maker="ast"] .dp-symbol::after {clip-path:polygon(73% 100%,88% 40%,100% 40%,100% 100%)}
+.dp-lockup[data-maker="fuge"] .dp-symbol::before {background:conic-gradient(currentColor 0 25%, transparent 25% 50%, currentColor 50% 75%, transparent 75%) 0 0 / 70% 70%;transform:rotate(-45deg) scale(.71)}
+.dp-lockup[data-maker="fuge"] .dp-symbol::after {display:none}
+.dp-maker {display: flex; flex-direction: column; justify-content: center; gap: .055em}
+.dp-maker strong {font: 800 .85em/.82 Arial, Helvetica, sans-serif; letter-spacing: -.077em}
+.dp-lockup[data-maker="ast"] strong {font: bold italic .91em/.77 Georgia,serif; letter-spacing: -.07em}
+.dp-lockup[data-maker="fuge"] strong {font: 650 .77em/.90 ui-monospace, Consolas, monospace; letter-spacing: -.10em}
+.dp-maker small {font: 550 max(11px,.162em)/1 Arial, sans-serif; text-transform: uppercase; letter-spacing: .14em; padding-left: .1em}
+.dp-tools {display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 clamp(20px,2.1vw,38px)}
+.dp-proof button, .dp-comment a {color: inherit; background: none; border: none; border-radius: 0; padding: 0; font: 650 15px/1.3 Arial, sans-serif; cursor: pointer; min-height: 44px}
+.dp-tools button, .dp-comment a {display: inline-flex; gap: .55em; align-items: center; text-underline-offset: 4px; text-decoration: underline; text-decoration-thickness: 1px}
+.dp-tools .dp-swap {text-decoration-thickness: 2px}
+.dp-swap i {display: inline-block; font: normal 22px/1 Arial, sans-serif; text-decoration: none}
+.dp-share {font-weight: 400!important}
+.dp-share-note {margin: 0}
+.dp-share-note:not(:empty) {margin: 4px 0}
+.dp-copy {display: grid; gap: 5px; max-width: 330px; margin-top: 4px}
+.dp-copy input {width: 100%; padding: 7px; background: transparent; color: inherit; border: 1px solid currentColor}
+.dp-comment {max-width: 42ch}
+.dp-comment h3 {font: 600 clamp(32px,3.8vw,65px)/.93 Arial, Helvetica, sans-serif; letter-spacing: -.073em; margin: 0 0 .32em}
+.dp-comment p, .dp-end-copy p {font: 400 clamp(16px,1.34vw,21px)/1.44 Arial, Helvetica, sans-serif; letter-spacing: -.016em; margin: 0}
+.dp-comment a {margin-top: .23em}
+.dp-end {color: #f0eee6; background: #101113; border-bottom: 1px solid #393d3d}
+.dp-end-inner {display: grid; grid-template-columns: 1.15fr .55fr; align-items: end; gap: clamp(28px,6vw,100px); padding-block: clamp(74px,10vw,170px) clamp(27px,4vw,62px)}
+.dp-end h2 {font: 550 clamp(61px,7.3vw,122px)/.88 Arial, Helvetica, sans-serif; letter-spacing: -.084em; margin: 0}
+.dp-end h2 em {font: italic 400 1.06em/.9 Georgia,'Times New Roman',serif; color: #43dcf4; letter-spacing: -.095em}
+.dp-end-copy {max-width: 33ch}
+.dp-end-copy p {color: #d3d6d3}
+.dp-contact {display: inline-flex; align-items: baseline; gap: .5em; padding: 9px 0 6px; margin-top: 14px; text-decoration: none; border-bottom: 2px solid #43dcf4; font: 650 clamp(20px,2vw,33px)/1.12 Arial, sans-serif; letter-spacing: -.04em; min-height: 44px}
+.dp-contact span {font-family: Arial, sans-serif; color: #43dcf4}
+.dp-services {grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 0 clamp(19px,3.8vw,62px); border-top: 1px solid #545958; padding-top: .65em}
+.dp-services a {display: inline-flex; align-items: center; min-height: 44px; color: #dedfd9; font-size: 14px; text-decoration: none; text-underline-offset: 4px}
+.dp-services a:hover, .dp-services a:focus-visible {text-decoration: underline}
+@media (hover: hover) {
+  .dp-proof button:hover, .dp-comment a:hover {color: #972b1d}
+  .dp-contact:hover {color: #43dcf4}
+}
+@media (max-width: 720px) {
+  .dp-proof {--dp-gutter: max(21px,5.7vw,env(safe-area-inset-left))}
+  .dp-sheet {padding-block: 39px 54px}
+  .dp-impression {padding-block: clamp(34px,10vw,60px) 29px}
+  .dp-slogan {font-size: clamp(60px,16.3vw,119px); letter-spacing: -.087em; line-height: .80}
+  .dp-print-art {right: .3%; top: 7%; width: 30%; max-width: 180px}
+  .dp-bottom {grid-template-columns: 1fr; gap: 29px}
+  .dp-comment {padding-left: max(0px,calc((100vw - 460px) * .28)); max-width: 37ch}
+  .dp-comment h3 {font-size: clamp(38px, 8.9vw, 54px)}
+  .dp-comment h3 br {display: none}
+  .dp-comment h3 br::after {content: " "}
+  .dp-end-inner {grid-template-columns: 1fr; gap: 28px; padding-block: 72px 28px}
+  .dp-end h2 {font-size: clamp(52px,11.8vw,83px)}
+  .dp-end-copy {max-width: 36ch}
+  .dp-services {display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: clamp(20px,10vw,70px); margin-top: 12px}
+}
+@media (max-width: 380px) {
+  .dp-slogan {font-size: 16.1vw}
+  .dp-end h2 {font-size: 12vw}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dp-prefix i::before, .dp-prefix i::after {transition: transform .25s ease-out}
+  .dp-touch .dp-lockup {animation: dp-lift .31s cubic-bezier(.16,.76,.25,1)}
+  @keyframes dp-lift {from {transform: translateY(3px) rotate(-1.3deg); opacity: .45} to {transform: none; opacity: 1}}
+}
